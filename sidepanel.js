@@ -95,7 +95,7 @@ async function loadComments(videoId) {
 
         const comments = await response.json();
 
-        displayComments(comments);
+        displayComments(comments.data);
 
     } catch (error) {
         console.error("コメント取得エラー:", error);
@@ -472,8 +472,9 @@ async function loadOtherComments(videoId) {
         if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);
         }
+        const responseData = await response.json();
 
-        return await response.json();
+        return responseData.data;
 
     } catch (error) {
         console.error(
@@ -565,9 +566,9 @@ document
                     `HTTP error: ${response.status}`
                 );
             }
+            const responseData = await response.json();
 
-            const youtubeComments =
-                await response.json();
+            const youtubeComments = responseData.data;
 
             // 2種類をまとめて表示
             displayComments([
