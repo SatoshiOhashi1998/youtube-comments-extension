@@ -1,5 +1,16 @@
 const API_BASE_URL = "http://127.0.0.1:5000";
 
+async function readCommentsResponse(response) {
+    const payload = await response.json();
+    const comments = Array.isArray(payload) ? payload : payload?.data;
+
+    if (!Array.isArray(comments)) {
+        throw new Error("Invalid comments API response");
+    }
+
+    return comments;
+}
+
 let editingCommentId = null;
 let otherCommentsVisible = false;
 
@@ -93,7 +104,7 @@ async function loadComments(videoId) {
             throw new Error(`HTTP error: ${response.status}`);
         }
 
-        const comments = await response.json();
+        const comments = await readCommentsResponse(response);
 
         displayComments(comments);
 
@@ -473,7 +484,7 @@ async function loadOtherComments(videoId) {
             throw new Error(`HTTP error: ${response.status}`);
         }
 
-        return await response.json();
+        return await readCommentsResponse(response);
 
     } catch (error) {
         console.error(
@@ -567,7 +578,7 @@ document
             }
 
             const youtubeComments =
-                await response.json();
+                await readCommentsResponse(response);
 
             // 2種類をまとめて表示
             displayComments([
